@@ -1,0 +1,354 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Exponential bit growth in fractal excitations: A proof of Perkovi\'c and Placke's observation},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Linear constraint models; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Exponential bit growth in fractal excitations\\[2pt]
+  \large A proof of Perkovi\'c and Placke's observation}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{21 December 2026}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\im}{im}
+\newcommand{\F}{\mathbb{F}_{2}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the observation of Perkovi\'c and Placke
+(\href{https://arxiv.org/pdf/2612.00406v1}{arXiv:2612.00406v1},
+\S2.2, Remark~2.11, p.~12) by counting disjoint segments of paths of flipped bits
+on the infinite square lattice. At recursion level \(r\), every finite
+configuration with the prescribed syndrome has at least \(c\,2^r\)
+flips for all large \(r\). A sharp bound accounts for each cluster
+of violated checks.
+For the explicit family we obtain the sharper order
+\(\Theta(r^k\lambda^r)\), where \(k\) is a nonnegative integer and
+\(2\le\lambda\le4\).
+\end{abstract}
+
+\section{From separation to weight}
+Perkovi\'c and Placke \cite[Remark~2.11, p.~12]{PP} write,
+``Numerically, we observe that there always exists a choice of excitation
+for which the number of flipped bits in \(E_r\) grows exponentially with \(r\).''
+We prove this for every fractal generator witness.
+Two violated checks can be far apart even when very few bits have
+flipped. What forces many flips in the excitations of
+Perkovi\'c and Placke \cite[Proposition~2.10]{PP} is that no finite
+configuration can produce one of the separated clusters on its own.
+We show that a chain of overlapping check patterns must join two
+clusters, giving a lower bound even after adding any element of the
+kernel of the excitation map. For the explicit family alone one can
+also deduce the lower bound from Mattarei's multiplicity theorem, as
+we explain below.
+
+Write \(X^u=x^{u_1}y^{u_2}\) for \(u\in\mathbb Z^2\).
+We use Haah's fractal generators \cite[Definition~10, p.~25]{H}
+in the form of \cite[Definition~2.4, p.~10]{PP} and the family
+constructed in \cite[Appendix~C, p.~37]{PP}. Its syndrome weight
+counts violated checks, whereas its bit weight counts flips.
+
+\begin{theorem}\label{bounds}
+Let \(R=\F[x^{\pm1},y^{\pm1}]\) and let \(H:R^q\to R^m\)
+be linear over \(R\) with finite ranks. Suppose \(0\ne f\in R\),
+\(p\in R^q\), \(e\in R^m\), \(Hp=fe\) and \(e\notin\im H\).
+Let \(\wt(v)\) count nonzero coefficients across all components,
+and let \(S(v)\) be the set of their exponent pairs.
+Put \(t=|S(f)|\), \(D=\diam_\infty S(e)\), and let \(a\) be the
+maximum of \(1\) and the sup norms of all sites in the columns of \(H\).
+For each integer \(r\ge0\), put \(n=2^r\) and \(E_r=f^{n-1}p\).
+Then
+\[
+ HE_r=f^n e,\qquad \wt(E_r)\le t^r\wt(p).
+\]
+If \(n>D\), every \(Q\in R^q\) with \(HQ=f^ne\) satisfies
+\begin{equation}\label{lower}
+ n\le D+2a\,\wt(Q).
+\end{equation}
+Consequently \(\log\wt(E_r)=\Theta(r)\).
+\end{theorem}
+
+\begin{proof}
+We have \(e\ne0\) and \(p\ne0\) since \(R\) is a domain.
+Write \(U=S(f)\). Then \(t\ge2\) since a monomial is invertible.
+Linearity gives the syndrome. By Frobenius,
+\(f^n=\sum_{u\in U} X^{nu}\). Thus \(E_{r+1}=f^n E_r\)
+is a sum of \(t\) translates of \(E_r\).
+Weight is subadditive, so the upper bound follows from \(E_0=p\).
+
+Suppose \(n>D\). The blocks \(B_u=X^{nu}e\) in \(HQ\)
+are pairwise separated by at least \(n-D\), since for \(u\ne v\)
+and \(z,w\in S(e)\),
+\[
+ \|nu+z-nv-w\|_\infty\ge n\|u-v\|_\infty-\|z-w\|_\infty\ge n-D .
+\]
+Each \(B_u\) lies outside \(\im H\), as multiplication by \(X^{-nu}\)
+would otherwise give a preimage of \(e\).
+
+Make a graph with one vertex for each flipped bit of \(Q\).
+Associate to a vertex the labelled support of the syndrome of that bit
+alone, and join vertices whose supports intersect.
+Distinct components affect disjoint sets of labelled checks.
+Consequently each component produces exactly the restriction of \(HQ\)
+to the checks it affects, including zero coefficients where flips cancel.
+
+Fix \(u\in U\) and take all components affecting a check of \(B_u\).
+Together they produce every check of \(B_u\). If none affected a check
+of another block, their bits would produce \(B_u\) alone, a contradiction.
+Thus in one component a simple path joins a bit affecting \(B_u\)
+to one affecting another block. Along a path of \(s\) vertices, choose
+a shared check at each edge and the two block checks at the ends.
+Each consecutive pair belongs to a single bit's syndrome, of diameter
+at most \(2a\). This includes \(s=1\).
+The triangle inequality now gives \(n-D\le2as\le2a\wt(Q)\).
+
+For \(n\ge\max(1,2D)\) this yields \(\wt(Q)\ge n/(4a)\).
+Taking \(Q=E_r\) bounds its log weight between
+\(r\log2-\log(4a)\) and \(r\log t+\log\wt(p)\).
+\end{proof}
+
+A related support argument occurs in Bravyi and Haah
+\cite[Theorem~3, p.~6]{BH}. Under topological order and a no-strings
+rule they obtain a superlinear weight bound in the separation for
+isolated charged clusters below a size threshold. Here linear growth
+in separation is sharp even when we count contributions from all blocks.
+
+\begin{corollary}\label{packing}
+Let \(H:R^q\to R^m\) be linear over \(R=\F[x^{\pm1},y^{\pm1}]\)
+with finite ranks, and take \(0\ne f\in R\), \(p\in R^q\),
+\(e\in R^m\) with \(Hp=fe\) and \(e\notin\im H\).
+Let \(t\) count the terms of \(f\), \(D\) be the sup diameter of the
+sites of \(e\), and \(L\) be the maximum of one and the sup diameters
+of the sites of the nonzero columns of \(H\). For \(n=2^r>D\),
+\(r\ge0\) integral, set \(g=\lceil(n-D)/L\rceil\).
+Every \(Q\in R^q\) with \(HQ=f^n e\) has at least
+\[
+ t\lfloor g/2\rfloor + (g\bmod 2)
+\]
+nonzero coefficients across its components. Equality is possible for
+every even \(t\ge2\) and every \(r\ge1\).
+\end{corollary}
+\begin{proof}
+Choose one path from each block as in Theorem~\ref{bounds}.
+Every path between different blocks contains at least \(g\) vertices,
+since a bit spans at most \(L\). Keep the first \(\lfloor g/2\rfloor\)
+vertices of each chosen path, adding one more on a single path if
+\(g\) is odd. If two retained segments shared a vertex, their union
+would join distinct blocks in at most \(g-1\) vertices. Thus all
+retained vertices are distinct.
+
+For even \(t\) take \(H\) to be multiplication by \(1+x\), \(e=1\),
+\(f=\sum_{i=0}^{t-1}x^i\) and \(p=\sum_{j=0}^{t/2-1}x^{2j}\).
+Then \(Hp=f\) and evaluation at \(x=1\) excludes \(e\) from the image.
+Here \(g=n\). The disjoint intervals in
+\[
+ Q=\sum_{j=0}^{t/2-1}x^{2jn}\sum_{i=0}^{n-1}x^i
+\]
+give \(tn/2\) bits and \(HQ=\sum_{i=0}^{t-1}x^{in}=f^n\).
+\end{proof}
+
+\paragraph{A polynomial argument for the explicit family.}
+Some component \(p_i\) is not divisible by \(f\), since \(p=fb\)
+would imply \(Hb=e\). Choose an irreducible factor of \(f\) whose
+multiplicities in \(f,p_i\) are \(m,m-d\), with \(d>0\).
+Call a variable on which this factor depends up to monomial units
+\(x\), interchanging the variables if needed. Over \(\F(y)\) the
+factor remains irreducible by Gauss's lemma after removing Laurent
+units. A nonzero root in an algebraic closure has multiplicity \(h\)
+in that factor and occurs in no coprime factor. Clearing powers of
+\(x\), the corresponding component of \(E_r\) therefore has root
+multiplicity \(hm2^r-hd\). For \(2^r>hd\), its low \(r\) binary digits
+are the complement of those of \(hd-1\).
+By Mattarei \cite[Theorem~2, p.~2]{M}, the number of nonzero
+\(x\)-coefficients is at least two to the number of ones in the
+multiplicity, hence at least \(2^{r-s_2(hd-1)}\), where \(s_2\)
+counts binary ones. Each such coefficient contributes at least one bit.
+
+\subsection*{Energy and size}
+For the Appendix~C construction \cite[pp.~37--38]{PP}, related to
+Haah's separation process \cite[Theorem~2, p.~28]{H}
+\cite[Theorem~3.2, p.~61]{HT}, we have
+\[
+ \wt(HE_r)\le C:=t\wt(e),\qquad
+ \wt(HE_r)=C\quad\text{if }2^r>D.
+\]
+Indeed the translated blocks are disjoint after separation.
+The stronger equality with the initial energy in step~1 on p.~37
+can fail. Frobenius dilates \(U\) and leaves the shape of \(e\) fixed.
+For \(H=f=1+x\) acting by multiplication and \(p=e=1+x+x^2\),
+evaluation at \(x=1\) shows \(e\notin\im H\).
+The syndromes at levels \(0,1\) are \(1+x^3\) and
+\(1+x+x^3+x^4\), of weights \(2,4\). From level \(2\) on the weight is \(6\).
+
+All four bounds in Proposition~2.10 follow with this uniform \(C\).
+For \(n>D\) the Euclidean diameter \(d_r\) of the checks lies between
+\(n-D\) and \(n\diam_2 U+\diam_2 S(e)\), hence is \(\Theta(n)\).
+The recurrence in the proof gives self-similarity.
+Let \(\Delta_r\) be the least peak syndrome weight along a sequence
+of single flips from zero to \(E_r\). Starting with any finite construction
+of \(p\), build the \(t\) translates successively. Each completed copy
+adds at most \(C\) to any intermediate weight by subadditivity, so
+\(\Delta_{r+1}\le\Delta_r+(t-1)C\).
+Thus \(\Delta_r=O(r)=O(\log d_r)\). These estimates concern finite
+patterns on the infinite lattice. Periodic identification can merge
+blocks, so the code distance question of \cite[pp.~25--26]{PP}
+requires further information.
+
+\section{The exponential rate}\label{sec:rate}
+The lower bound survives arbitrary kernel corrections. For the
+particular family \(E_r\), the binary digits of its exponents give
+more information. Amdeberhan and Stanley
+\cite[Note after Corollary~2.3, p.~6]{AS} give rationality of the
+generating function for the coefficient counts of \(b f^{2^r-1}\)
+over \(\F\). Monomial shifts clear negative exponents without changing
+counts, and summing over components gives the vector case. We compare
+the weight to a matrix norm to get the same order at every large level,
+even when several eigenvalues have maximal modulus.
+
+\begin{theorem}\label{rate}
+Let \(H:R^q\to R^m\) be linear over \(R=\F[x^{\pm1},y^{\pm1}]\)
+with finite ranks. Fix \(0\ne f\in R,\ p\in R^q,\ e\in R^m\)
+with \(Hp=fe\) and \(e\notin\im H\). Put \(E_r=f^{2^r-1}p\)
+for integers \(r\ge0\). Let \(t\) count the terms of \(f\) and
+\(\wt\) count nonzero coefficients across all components.
+There is a finite nonnegative integer matrix
+\(A\) of spectral radius \(\lambda\) such that
+\[
+ \wt(E_r)=\Theta(r^k\lambda^r),\qquad 2\le\lambda\le\min(t,4),
+\]
+where \(k+1\) is the largest Jordan block size among eigenvalues of
+modulus \(\lambda\). In particular \(\wt(E_r)^{1/r}\to\lambda\).
+\end{theorem}
+\begin{proof}
+We apply the residue decomposition of Ekhad, Sloane and Zeilberger
+\cite[pp.~4--5]{ESZ} to each bit type. Their method adapts the
+constant-term recurrences of Rowland and Zeilberger \cite[pp.~5--7]{RZ}.
+For \(b\in R^q\) define
+\(T_\epsilon b\) by the unique parity decomposition
+\[
+ f b=\sum_{\epsilon\in\{0,1\}^2} X^\epsilon
+ (T_\epsilon b)(x^2,y^2).
+\]
+An exponent \(z\equiv\epsilon\bmod 2\) becomes \((z-\epsilon)/2\),
+also for negative coordinates. Put \(w_r(b)=\wt(f^{2^r-1}b)\).
+Since \(f^{2^{r+1}-1}b=(f^{2^r-1})^2 fb\), disjoint parities give
+\(w_{r+1}(b)=\sum_\epsilon w_r(T_\epsilon b)\).
+
+Start at \(p\) and retain all reachable nonzero vectors under the
+four maps. They form a finite set. Indeed, if \(U\) and \(S(p)\)
+lie in \([-M,M]^2\) for an integer \(M\), multiplication adds at
+most \(M\) per coordinate in absolute value. Taking the floor after
+division by two returns to the same box. There are finitely many
+binary patterns there. Let \(A_{bc}\) count the choices sending \(b\)
+to \(c\). Then \(w_r=A^r w_0\) on this set, with every entry of
+\(w_0\) positive.
+
+Write \(\|A^r\|_\infty\) for the maximum row sum.
+Each state \(b\) is reached in some \(\ell_b\) steps. Hence
+\[
+ \sum_c(A^r)_{bc}\le w_r(b)\le w_{r+\ell_b}(p)
+ \le t^{\ell_b}w_r(p).
+\]
+The middle inequality uses the path to \(b\) in the recurrence,
+and the last uses the translate bound. Conversely
+\(w_r(p)\le\|A^r\|_\infty\max_b w_0(b)\).
+Thus the initial state sees the full order of the matrix norm.
+
+The matrix cannot be nilpotent by Theorem~\ref{bounds}.
+For a Jordan block \(\mu I+N\) of size \(h\), the \(j\)-th
+superdiagonal of its \(r\)-th power is
+\(\binom rj\mu^{r-j}\) for \(0\le j<h\) and \(r\ge h\).
+The largest entry in absolute value over all blocks therefore has
+order \(r^k\lambda^r\), since smaller moduli contribute exponentially
+less. Fixed changes of basis preserve this order by norm equivalence.
+Taking \(r\)-th roots gives the limit. Theorem~\ref{bounds} bounds
+it between \(2\) and \(t\), and each row sum of \(A\) is at most \(4\).
+\end{proof}
+
+\paragraph{Three exact rates.}
+Take \(H=f\) scalar and \(p=e=1\), with
+\(f=1+x,\ 1+x+y,\ (1+x)(1+y)\), respectively.
+Each vanishes at a point of the algebraic torus
+(for the middle case take \(x\ne0,1\) in \(\mathbb{F}_{4}\) and \(y=1+x\)),
+so \(1\notin(f)\). In
+\(\prod_{j=0}^{r-1}f^{2^j}\), the term chosen in factor \(j\)
+fixes the two bits in position \(j\) of the exponent pair.
+All choices are distinct, giving \(2^r,3^r,4^r\) flipped bits.
+These counts appear in Ekhad, Sloane and Zeilberger
+\cite[Table~1, p.~9 and Appendix, p.~12]{Grid} as rules
+003, 013 and 033, up to shifts and reflection. In particular, multiplying
+rule 013 by \(y\) gives \(1+x+xy=x(1+x^{-1}+y)\).
+The middle case is the triangular construction of Newman and Moore
+\cite[Fig.~2, p.~9]{NM} in the notation of \cite[Example~2.12]{PP}.
+
+\section*{Formal scope}
+\begingroup\raggedright
+In \href{https://github.com/the-omega-institute/trureturing/blob/490229878638df6830fa07b4d9715cd88927c930/D5/S1/Dynamics/Symbolic/FractalExcitation/SeparatedSyndrome.lean}{\texttt{SeparatedSyndrome.lean}},
+\texttt{separated\_preimage\_bound} gives the component estimate.
+In \href{https://github.com/the-omega-institute/trureturing/blob/490229878638df6830fa07b4d9715cd88927c930/D5/S1/Dynamics/Symbolic/FractalExcitation/WeightBounds.lean}{\texttt{WeightBounds.lean}},
+\texttt{remark\_2\_11\_bounds} gives the syndrome, upper bound and
+\eqref{lower}. The declaration \texttt{weight\_lower\_exponential} gives the eventual
+lower bound and \texttt{separated\_syndrome\_weight} counts separated
+checks. In \href{https://github.com/the-omega-institute/trureturing/blob/490229878638df6830fa07b4d9715cd88927c930/D5/S1/Dynamics/Symbolic/FractalExcitation/LogWeight.lean}{\texttt{LogWeight.lean}},
+\texttt{log\_weight\_isTheta\_of\_witness} gives logarithmic growth
+for each witness and \texttt{remark\_2\_11\_log\_weight} gives existence
+for each generator. Corollary~\ref{packing}, the multiplicity argument,
+the energy and size arguments beyond the separated
+count, Theorem~\ref{rate} and the examples are written proofs.\par\endgroup
+
+\begin{thebibliography}{99}
+\bibitem{AS} T. Amdeberhan and R. P. Stanley,
+\emph{Polynomial Coefficient Enumeration},
+\href{https://arxiv.org/pdf/0811.3652v1}{arXiv:0811.3652v1} (2008).
+\bibitem{BH} S. Bravyi and J. Haah,
+\emph{On the energy landscape of 3D spin Hamiltonians with topological order},
+\href{https://arxiv.org/pdf/1105.4159v1}{arXiv:1105.4159v1} (2011).
+Published as \emph{Energy Landscape of 3D Spin Hamiltonians with Topological Order},
+\href{https://doi.org/10.1103/PhysRevLett.107.150504}{Phys. Rev. Lett. 107, 150504}.
+\bibitem{ESZ} S. B. Ekhad, N. J. A. Sloane and D. Zeilberger,
+\emph{A Meta-Algorithm for Creating Fast Algorithms for Counting ON Cells
+in Odd-Rule Cellular Automata},
+\href{https://arxiv.org/pdf/1503.01796v1}{arXiv:1503.01796v1} (2015).
+\bibitem{Grid} S. B. Ekhad, N. J. A. Sloane and D. Zeilberger,
+\emph{Odd-Rule Cellular Automata on the Square Grid},
+\href{https://arxiv.org/pdf/1503.04249v2}{arXiv:1503.04249v2} (2015).
+\bibitem{H} J. Haah, \emph{Commuting Pauli Hamiltonians as Maps between Free Modules},
+\href{https://doi.org/10.1007/s00220-013-1810-2}{Commun. Math. Phys. 324, 351--399} (2013).
+Numbering follows \href{https://arxiv.org/pdf/1204.1063v4}{arXiv:1204.1063v4}.
+\bibitem{HT} J. Haah, \emph{Lattice quantum codes and exotic topological phases of matter},
+\href{https://arxiv.org/pdf/1305.6973v1}{arXiv:1305.6973v1} (2013).
+\bibitem{M} S. Mattarei,
+\emph{Root multiplicities and number of nonzero coefficients of a polynomial},
+\href{https://arxiv.org/pdf/math/0512239v2}{arXiv:math/0512239v2} (2006).
+\bibitem{NM} M. E. J. Newman and C. Moore,
+\emph{Glassy dynamics and aging in an exactly solvable spin model},
+\href{https://doi.org/10.1103/PhysRevE.60.5068}{Phys. Rev. E 60, 5068--5072} (1999).
+Figure and page numbers follow \href{https://arxiv.org/pdf/cond-mat/9707273v2}{arXiv:cond-mat/9707273v2}.
+\bibitem{PP} D. Perkovi\'c and B. Placke,
+\emph{On the Structure of Translation-Invariant, Linear Constraint Models
+in Two Dimensions}, \href{https://arxiv.org/pdf/2612.00406v1}{arXiv:2612.00406v1} (2026).
+\bibitem{RZ} E. Rowland and D. Zeilberger,
+\href{https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimPDF/meta.pdf}{\emph{A Case Study in Meta-AUTOMATION: AUTOMATIC Generation of Congruence AUTOMATA For Combinatorial Sequences}},
+author version, pp.~5--7. Published in J. Difference Equations and
+Applications 20 (2014), 973--988.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

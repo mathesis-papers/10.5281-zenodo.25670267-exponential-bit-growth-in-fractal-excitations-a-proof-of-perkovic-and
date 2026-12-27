@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Exponential bit growth in fractal excitations: A proof of Perković and Placke’s observation"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-27"
+version: "1"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/perkovic-placke-2026-remark-2-11?version=1"
+license: "CC-BY-4.0"
